@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" version="1.0" demote-non-dropping-particle="sort-only" default-locale="tr-TR">
   <info>
-    <title>Tez Numaralı Atıf Stili (Ersoy PhD v4)</title>
-    <id>http://www.zotero.org/styles/tez-numarali-ersoy-v4</id>
+    <title>Tez Numaralı Atıf Stili (Ersoy PhD v5)</title>
+    <id>http://www.zotero.org/styles/tez-numarali-ersoy-v5</id>
     <author>
       <name>Dr. Durmuş Ersoy</name>
     </author>
     <category citation-format="numeric"/>
     <category field="engineering"/>
-    <updated>2026-01-05T15:00:00+00:00</updated>
+    <updated>2026-01-05T16:00:00+00:00</updated>
   </info>
 
   <macro name="author">
@@ -83,9 +83,11 @@
         
         <if type="chapter">
           <group delimiter=", ">
-            <text macro="title" font-style="italic"/> <group delimiter=": ">
+            <text macro="title" font-style="italic"/>
+            <group delimiter=": ">
               <text term="in" text-case="capitalize-first"/>
-              <text variable="container-title"/> </group>
+              <text variable="container-title"/>
+            </group>
              <text macro="editor"/>
              <text macro="publisher"/>
              <text variable="ISBN" prefix="ISBN: "/>
@@ -95,7 +97,9 @@
 
         <else-if type="article-journal">
           <group delimiter=", ">
-            <text macro="title"/> <text variable="container-title" font-style="italic"/> <group>
+            <text macro="title"/>
+            <text variable="container-title" font-style="italic"/>
+            <group>
               <text variable="volume"/>
               <text variable="issue" prefix=" (" suffix=")"/>
             </group>
@@ -105,7 +109,9 @@
 
         <else-if type="paper-conference">
           <group delimiter=", ">
-            <text macro="title"/> <text variable="container-title" font-style="italic"/> <text variable="event-place"/>
+            <text macro="title"/>
+            <text variable="container-title" font-style="italic"/>
+            <text variable="event-place"/>
             <text variable="publisher-place"/>
             <text variable="publisher"/>
             <text variable="page"/>
@@ -114,7 +120,8 @@
 
         <else-if type="thesis">
           <group delimiter=", ">
-            <text macro="title" font-style="italic"/> <text variable="genre"/>
+            <text macro="title" font-style="italic"/>
+            <text variable="genre"/>
             <text variable="publisher"/>
           </group>
         </else-if>
