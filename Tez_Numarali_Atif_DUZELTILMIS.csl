@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl"
+       version="1.0"
+       class="numeric"
+       default-locale="tr-TR">
+
+  <info>
+    <title>Tez Numaralı Atıf (Yazar [No])</title>
+    <id>http://example.org/tez-numarali-atif</id>
+    <category citation-format="numeric"/>
+    <updated>2026-01-05</updated>
+  </info>
+
+  <!-- YAZAR -->
+  <macro name="author">
+    <names variable="author">
+      <name form="short"
+            delimiter=", "
+            delimiter-precedes-last="never"/>
+      <et-al term="ve diğ."/>
+    </names>
+  </macro>
+
+  <!-- YIL -->
+  <macro name="year">
+    <date variable="issued">
+      <date-part name="year"/>
+    </date>
+  </macro>
+
+  <!-- BAŞLIK -->
+  <macro name="title">
+    <text variable="title"/>
+  </macro>
+
+  <!-- METİN İÇİ ATIF -->
+  <citation collapse="citation-number">
+    <layout delimiter=", ">
+      <text macro="author"/>
+      <text value=" "/>
+      <text variable="citation-number" prefix="[" suffix="]"/>
+    </layout>
+  </citation>
+
+  <!-- KAYNAKLAR -->
+  <bibliography et-al-min="3"
+                et-al-use-first="1"
+                second-field-align="flush">
+
+    <layout suffix=".">
+      <text variable="citation-number" prefix="[" suffix="]. "/>
+      <text macro="author" suffix=", "/>
+      <text macro="year" suffix=", "/>
+      <text macro="title" suffix=", "/>
+
+      <choose>
+
+        <!-- KİTAP -->
+        <if type="book">
+          <text variable="publisher" suffix=", "/>
+          <text variable="publisher-place"/>
+        </if>
+
+        <!-- KİTAP BÖLÜMÜ -->
+        <else-if type="chapter">
+          <text variable="container-title" suffix=", In: "/>
+          <names variable="editor">
+            <name form="short" suffix=" (ed.), "/>
+          </names>
+          <text variable="publisher" suffix=", "/>
+          <text variable="publisher-place" suffix=", "/>
+          <text variable="page"/>
+        </else-if>
+
+        <!-- DERGİ -->
+        <else-if type="article-journal">
+          <text variable="container-title" suffix=", "/>
+          <text variable="volume"/>
+          <text variable="issue" prefix=" (" suffix="), "/>
+          <text variable="page"/>
+        </else-if>
+
+        <!-- KONFERANS -->
+        <else-if type="paper-conference">
+          <text variable="container-title" suffix=", "/>
+          <text variable="publisher-place" suffix=", "/>
+          <text variable="page"/>
+        </else-if>
+
+        <!-- TEZ -->
+        <else-if type="thesis">
+          <text variable="genre" suffix=", "/>
+          <text variable="publisher"/>
+        </else-if>
+
+        <!-- WEB -->
+        <else-if type="webpage">
+          <text variable="URL" suffix=", "/>
+          <date variable="accessed" prefix="[Ziyaret tarihi: " suffix="]">
+            <date-part name="day"/>
+            <date-part name="month" suffix=" "/>
+            <date-part name="year"/>
+          </date>
+        </else-if>
+
+      </choose>
+    </layout>
+  </bibliography>
+
+</style>
